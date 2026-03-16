@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নাটক : নতুন সূর্যের খোঁজে</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables for Dynamic Themes */
+        :root {
+            --bg-color: #FDFBF7; 
+            --text-color: #2C2C2C;
+            --primary-color: #8B1E0F; 
+            --progress-color: #D4AF37; 
+            --line-color: rgba(101, 67, 33, 0.25); 
+            --wrapper-bg: #fffcf8;
+            --btn-text-color: #606770;
+            --btn-hover-bg: rgba(0,0,0,0.05);
+            --border-color: rgba(0,0,0,0.1);
+        }
+
+        [data-theme="sepia"] {
+            --bg-color: #f4ecd8;
+            --text-color: #433422;
+            --primary-color: #704214;
+            --wrapper-bg: #faefdb;
+            --line-color: rgba(112, 66, 20, 0.15);
+            --btn-text-color: #5a4634;
+            --border-color: rgba(112, 66, 20, 0.2);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #E4E6EB;
+            --primary-color: #ff6b6b;
+            --wrapper-bg: #1e1e1e;
+            --line-color: rgba(255, 255, 255, 0.05);
+            --btn-text-color: #B0B3B8;
+            --btn-hover-bg: rgba(255,255,255,0.1);
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        [data-theme="soft-gray"] {
+            --bg-color: #f0f2f5;
+            --text-color: #1c1e21;
+            --primary-color: #1877f2;
+            --wrapper-bg: #ffffff;
+            --line-color: rgba(0, 0, 0, 0.04);
+            --btn-text-color: #606770;
+            --border-color: rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Noto Serif Bengali', serif;
+            line-height: 2;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            
+            /* SECURITY: Text Selection Disabled */
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        input, textarea {
+            -webkit-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .progress-container {
+            width: 100%; height: 4px; background: transparent;
+            position: fixed; top: 0; z-index: 100;
+        }
+        .progress-bar { height: 4px; background: var(--progress-color); width: 0%; transition: width 0.1s ease; }
+
+        .bg-graphics {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: repeating-linear-gradient(45deg, transparent, transparent 20px, var(--line-color) 20px, var(--line-color) 21px),
+                        repeating-linear-gradient(-45deg, transparent, transparent 40px, var(--line-color) 40px, var(--line-color) 41px);
+            transition: background 0.4s ease;
+        }
+
+        .article-wrapper {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 50px 80px;
+            background: var(--wrapper-bg);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+
+        .top-note {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        h1.title { font-size: 2.8rem; text-align: center; margin-bottom: 10px; color: var(--primary-color); font-weight: 700; position: relative; padding-bottom: 20px; }
+        h1.title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 2px; background-color: var(--primary-color); }
+        .author { text-align: center; font-size: 1.2rem; font-weight: 600; color: var(--btn-text-color); margin-bottom: 40px; font-style: italic; }
+
+        h2.subtitle { font-size: 1.6rem; color: var(--primary-color); margin: 40px 0 20px 0; font-weight: 600; text-align: center; border-bottom: 1px dashed var(--border-color); padding-bottom: 10px; line-height: 1.6; }
+
+        .content p { font-size: 1.25rem; margin-bottom: 25px; text-align: justify; color: inherit; }
+        
+        /* Character List Styling */
+        .character-list {
+            background: rgba(0,0,0,0.02);
+            padding: 20px 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--progress-color);
+            margin-bottom: 40px;
+        }
+        .character-list h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--primary-color); }
+        .character-list p { margin-bottom: 15px; font-size: 1.15rem; }
+        .character-list strong { color: var(--text-color); }
+
+        /* Dialogue Styling */
+        .dialogue {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .dialogue .speaker {
+            font-weight: bold;
+            color: var(--primary-color);
+            width: 120px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        .dialogue .text {
+            flex-grow: 1;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        .stage-dir {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+        .inline-dir {
+            font-style: italic;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .poem {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            margin: 30px auto;
+            max-width: 90%;
+            text-align: center;
+        }
+        .poem p { text-align: center; line-height: 1.8; margin-bottom: 15px; font-size: 1.2rem; font-style: italic; }
+        .poem p:last-child { margin-bottom: 0; }
+
+        .theme-fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 99; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .theme-options { display: none; background: var(--wrapper-bg); padding: 10px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color); flex-direction: row; gap: 10px; animation: fadeIn 0.3s ease; }
+        .theme-options.show { display: flex; }
+        
+        .theme-btn { width: 35px; height: 35px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.2s; }
+        .theme-btn:hover { transform: scale(1.1); }
+        .theme-btn.active { border-color: var(--primary-color); }
+        
+        .bg-default { background: #FDFBF7; }
+        .bg-sepia { background: #faefdb; }
+        .bg-dark { background: #121212; border: 1px solid #333; }
+        .bg-gray { background: #f0f2f5; }
+
+        .fab-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--wrapper-bg); color: var(--text-color); border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease; }
+        .fab-btn:hover { background: var(--primary-color); color: #fff; }
+
+        .interaction-bar { margin-top: 50px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 5px 0; display: flex; justify-content: space-around; position: relative; }
+        
+        .action-btn { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; background: transparent; border: none; padding: 10px; font-size: 1.1rem; color: var(--btn-text-color); cursor: pointer; border-radius: 5px; font-family: inherit; font-weight: 600; transition: background 0.2s ease; }
+        .action-btn:hover { background: var(--btn-hover-bg); }
+        
+        .action-btn i { font-size: 1.3rem; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .action-btn.liked { color: #1877f2; }
+        .action-btn.liked i { animation: pop 0.4s ease; font-weight: 900; }
+        .action-btn.disliked { color: #e41e3f; }
+        .action-btn.disliked i { animation: pop 0.4s ease; font-weight: 900; }
+
+        .share-wrapper { flex: 1; position: relative; display: flex; justify-content: center; }
+        .share-dropdown { display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: var(--wrapper-bg); border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 8px; padding: 10px; gap: 10px; margin-bottom: 10px; animation: fadeIn 0.2s ease; z-index: 10; }
+        .share-dropdown.show { display: flex; }
+        
+        .social-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; text-decoration: none; transition: transform 0.2s; font-size: 1.2rem; }
+        .social-btn:hover { transform: translateY(-3px); }
+        .fb { background: #1877F2; } .tw { background: #1DA1F2; } .wa { background: #25D366; } .cp { background: #606770; }
+
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            .article-wrapper { max-width: 95%; margin: 20px auto; padding: 30px 20px; }
+            h1.title { font-size: 2.2rem; }
+            h2.subtitle { font-size: 1.4rem; }
+            .dialogue { flex-direction: column; }
+            .dialogue .speaker { width: 100%; margin-bottom: 5px; }
+            .content p { font-size: 1.1rem; }
+            .poem { max-width: 100%; padding: 20px; }
+            .action-btn span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-graphics"></div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <div class="theme-fab-container">
+        <div class="theme-options" id="themeMenu">
+            <button class="theme-btn bg-default active" onclick="setTheme('default')" title="Default Cream"></button>
+            <button class="theme-btn bg-sepia" onclick="setTheme('sepia')" title="Sepia"></button>
+            <button class="theme-btn bg-dark" onclick="setTheme('dark')" title="Dark Mode"></button>
+            <button class="theme-btn bg-gray" onclick="setTheme('soft-gray')" title="Soft Gray"></button>
+        </div>
+        <button class="fab-btn" onclick="toggleThemeMenu()" title="Change Reading Theme">
+            <i class="fas fa-font"></i>
+        </button>
+    </div>
+
+    <div class="article-wrapper">
+        <div class="top-note">নাটক</div>
+        
+        <h1 class="title" id="article-title">নতুন সূর্যের খোঁজে</h1>
+        <div class="author">কলমে: দ্বান্দ্বিক</div>
+        
+        <div class="content" id="article-content">
+            
+            <div class="character-list">
+                <h3>চরিত্রায়ন :</h3>
+                <p><strong>বীরেন রায় ▬</strong> চাকরি থেকে অবসর নিয়েছেন প্রায় বছর দশেক। কিছু একটা করতে হবে বলেই চাকরিটা করতেন। চাকরি না করে বসে খেলেও কয়েক প্রজন্ম দিব্যি চলবে। পৈতৃক সূত্রে প্রচুর সম্পত্তির তিনি মালিক। পরে তিনি আরো কামিয়েছেন। একসময় চুটিয়ে সর্বহারাদের রাজনীতি করেছেন। প্রায় দশ বছর থেকেই বাত, সুগার, প্রেসার তাঁর নিত্যসঙ্গী। ফলে বাইরে তেমন আর যাওয়া হয় না। বিকেলগুলো বাড়ি সংলগ্ন মন্দিরের চাতালেই পেপার পড়তে পড়তে কেটে যায়। মাঝে মাঝে কেউ এসে বসে। আবার উঠে যায়।</p>
+                <p><strong>শিবু মণ্ডল ▬</strong> তাঁরই দু একটি বাড়ি পরে শিবু মণ্ডলের বাড়ি। কঙ্কালসার চেহারা। যা বয়স তার থেকে অনেক বেশি বলেই মনে হয়। দিনমজুরির সাথে সাথে সন্ধ্যেবেলা বাদাম বিক্রি করে।</p>
+                <p><strong>লতিব ▬</strong> পাশের পাড়ায় লতিব থাকে। চাকরির চেষ্টায় আছে। বাবাকে চাষাবাদে সাধ্য মতো সাহায্য করে। নাটক, গান, কবিতা এসব নিয়েই থাকতে ভালোবাসে।</p>
+                <p><strong>অন্যান্য ▬</strong> MLA, বড়বাবু, ক্লাবের সেক্রেটারি, প্রেসিডেন্ট, সঞ্চালক এবং আরো অনেক পার্শ্বচরিত্র থাকবে।</p>
+            </div>
+
+            <h2 class="subtitle">প্রথম দৃশ্য</h2>
+            <div class="stage-dir">কয়েকটি খণ্ডচিত্র পরপর দেখা যাবে।</div>
+            
+            <div class="stage-dir">খণ্ড চিত্র/১ : কারখানার শ্রমিক মঙ্গল বটতলায় বসে বিড়ি টানছে। ফাঁকা পেটে বিড়ির টান বেশ জোরালোই বটে। পাশ দিয়ে বাজার করে ফিরছেন অসীম বাবু। অসীম বাবুকে দেখে মঙ্গল বিড়ি নামিয়ে রাখে এবং উঠে দাঁড়ায়।</div>
+
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text">মঙ্গল না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text"><span class="inline-dir">(উঠে দাঁড়ায়, উদাসিন গলায় বলে)</span> হ্যাঁ কাকা।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text">কেমন আছিস?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text">আছি এক রকম। আমাদের আবার ভালো থাকা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text"><span class="inline-dir">(বিস্মিত হয়ে)</span> কেন রে! এ কথা বলছিস কেন! কাজে যাবি না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text">কারখানায় লক-আউট হয়ে গেছে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text">লক-আউট! <span class="inline-dir">(অসীম বাবু বেঞ্চে বসে পড়ে)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text"><span class="inline-dir">(দীর্ঘশ্বাস ফেলে)</span> লক-আউট শুধু আমাদের পেটেই হয় না কাকাবাবু! সেখানে যদি তালা ঝুলাতে পারতাম! তাহলে বেঁচে যেতুম।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text">কী হচ্ছে বল তো দেশটার! আজ এটা বন্ধ, তো কাল ওটা বন্ধ হয়ে যাচ্ছে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text">কী আর হবে কাকা! পেটে কিল মেরে চিরদিন আমাদেরকেই থাকতে হবে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text"><span class="inline-dir">(বেঞ্চ থেকে উঠে পড়ে। দীর্ঘশ্বাস ফেলে)</span> জানিস মঙ্গল গতকালই খোকা ফোন করেছিল। ওদের ব্যাঙ্গালুরুর অফিসেও নাকি কর্মী ছাটাই শুরু হয়েছে। খোকার চাকরি যে আর কদিন আছে কে জানে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text">শুনেছি খোকাবাবু তো খুব বড় চাকরি করে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text">বড়ই হোক আর ছোট! হাঙরের পেটে সবই ঢুকে যায় রে! ওদের কাছে মুনাফাই শেষ কথা। <span class="inline-dir">(দুজনে নিশ্চুপ হয়ে যায়)</span> বাড়ি যাবি না?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মঙ্গল :</div>
+                <div class="text">চলেন। বসে থেকেই আর কী করব!</div>
+            </div>
+            <div class="stage-dir">(দুজনেই হাঁটতে শুরু করে)</div>
+            <div class="dialogue">
+                <div class="speaker">অসীম :</div>
+                <div class="text">তোর ছোট মেয়ের খবর কী? <span class="inline-dir">(কথার স্বর ধীরে ধীরে ক্ষীণ হয়ে আসবে)</span></div>
+            </div>
+
+            <div class="stage-dir">খণ্ড চিত্র/২ : রাজমিস্ত্রী রফিক চেন্নাই এর উদ্দেশ্যে ট্রেন ধরার জন্য প্রস্তুত হচ্ছে। তার সন্তান সম্ভবা স্ত্রী জরিনা ব্যাগপত্র গুছিয়ে দিচ্ছে। দীর্ঘ বিচ্ছেদের বিষাদ মেখে শেষ মূহুর্তের খুনসুটিতে তারা বিরহ কাতর।</div>
+
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">… কৈ রে জরু ….</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text"><span class="inline-dir">(কান্না জড়ানো কন্ঠে)</span> এই তো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">… ভালো কইর‍্যা থাকিস! ভাইকে বল্যা ওষুধগুল্যা আন্যা লিস।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text"><span class="inline-dir">(আঁচল দিয়ে চোখ মুছতে মুছতে)</span> তুমি চল্যা যাবা! আমি কেমন কর‍্যা থাকব!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রপিক :</div>
+                <div class="text">পাগলি! … মা-কে না হলে ভাবিকে বল্যা কল টিপ্যা লিস। আর খুব দৌঁড়ঝাপ করিস ন্যা।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text">এই বার আসতে লেট করিও না। রোজ ফোন দিবা! আমি থাকতে পারুম না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">ফোন তো দিব রে পাগলি। তোর প্যাটে জান রাইখ্যা কি চেন্নাই-এ মুন বসবে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text"><span class="inline-dir">(মিথ্যা অভিমান দেখিয়ে)</span> হ! এখন তো প্যাটেরটাই জান! আমি তো বানের পানিতে ভাস্যা আসছি! আমি কেউ লই!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">তুই তো আমার জাহান রে পাগলি।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text">ঢং করিও না! বিদ্যাশে গিয়্যা সুন্দরী মাইয়াদের দিকে নজর দিবা না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">আমার জরিনা সুন্দরীর দিকেও নজর দিব না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text">যাও!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">তুই তো আমার চোখে বস্যা গেছিস পাগলি। তোকে হঠিয়্যা আর কারো দিকে নজর দিব, তার ফুরসত কৈ!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text">শুধু বদমাইশি! ভাল্লাগে না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">বদমাইশি না করলে তোর ভাল্লাগবে বুঝি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text"><span class="inline-dir">(মিথ্যে ধমক দিয়ে)</span> তুমি এত ফাজিল ক্যানে! একটুও শরম নাই!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text">শরম করলে তো পেট চলবে না রে পাগলি! এখানে কাম পেলে কে দূরে যাতে চাই! তুই চিন্তা করিস না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জরিনা :</div>
+                <div class="text"><span class="inline-dir">(কান্না গলায় থমকের সুরে)</span> আমি করুম না তো, চিন্তার জন্য কাকে রাইখ্যাছ শুনি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">রফিক :</div>
+                <div class="text"><span class="inline-dir">(আবেগে কন্ঠ রুদ্ধ হয়ে আসে)</span> পাগলি! <span class="inline-dir">(আলতো করে গাল টিপে দেয়)</span> আসি!</div>
+            </div>
+            <div class="stage-dir">(রফিক হাঁটতে থাকে। জরিনা আঁচলে মুখ চাপা দিয়ে ফুঁপিয়ে কেঁদে ওঠে। রফিক ফিরে তাকায়।)</div>
+
+            <div class="stage-dir">খণ্ড চিত্র/৩ : শিক্ষিত বেকার যুবক দীপক। সাইকেল চালিয়ে টিউশন করিয়ে ফিরছিল। পথে দেখা তারই শিক্ষক নজরুল স্যারের সাথে। সাইকেল থেকে নেমে যায় দীপক।</div>
+
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">স্যার!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">দীপক! থাক থাক নামতে হবে না। <span class="inline-dir">(মুখে ফুঠে ওঠে উজ্জ্বল আলো)</span> তুই কত লম্বা হয়ে গেছিস বল তো! সেদিনের পুঁচকে আজকে তালগাছ।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">কেমন আছেন স্যার?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">আছি রে। তুই কোথা থেকে আসছিস?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">টিউশন পড়িয়ে স্যার।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">তোর কি কিছু হল?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">না, স্যার।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text"><span class="inline-dir">(দীর্ঘশ্বাস ফেলে)</span> আর হবেই বা কী করে! নিয়োগ বলে কি কিছু আছে রে! যা আছে, তাও তো নেতা মন্ত্রীর পকেটে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">হ্যাঁ স্যার।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">আচ্ছা ঐ ইন্দ্রের খবর কী বল তো?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">আমাদের আগের ক্লাসের ইন্দ্রদা তো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">হ্যাঁ হ্যাঁ …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">ওর তো ফর্ম ফিলাপের বয়সটাই পেরিয়ে গেল স্যার! আমারটাও তো শেষ হতে চলল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">নাহ্ সহ্য করা যায়! তোদের মতো ব্রিলিয়ান্ট ছেলেগুলোর এই দশা চোখে দেখা যায় না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দীপক :</div>
+                <div class="text">দেখছে তো স্যার! গোটা দেশই তো দেখছে! নীরব দর্শক হয়ে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">স্যার :</div>
+                <div class="text">হ্যাঁ দেখছিই বটে! চুপচাপ আমরা সবাই দেখছি! মুখ বন্ধ করে সবাই দেখছি!</div>
+            </div>
+            <div class="stage-dir">(দুজনেই কথা বলতে বলতে হাঁটতে থাকে।)</div>
+
+            <div class="stage-dir">খণ্ড চিত্র/৪ : সন্ধ্যা হয়ে গেছে কিন্তু সপ্তম শ্রেণিতে পড়া মিনি এখনো বাড়ি ফেরেনি। বাবা টেবিলে বসে কাগজে কিছু লিখছিল। উদ্বিগ্ন চিত্তে মিনির মা রান্না ঘর থেকে মিনির বাবার কাছে আসে।</div>
+
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text"><span class="inline-dir">(উদ্বিগ্ন হয়ে)</span> … ও গো শুনছ! শুনছ! <span class="inline-dir">(বিরক্ত হয়ে)</span> … লোকটার যদি একটু বুদ্ধি হয়!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text"><span class="inline-dir">(মাথা না তুলে)</span> কী হল! তোমার বুদ্ধি থাকলেই তো হল।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">আটটা বেজে গেল! রান্না করতে করতে আমি তো ভুলেই গিয়েছিলাম।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text">কী ভুলে গেছ?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">আমাদের মিনি এখনো ফিরছে না কেন?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text"><span class="inline-dir">(চমকে উঠে)</span> অ্যাঁ, এখনো ফেরেনি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">না গো! টিউশন থেকে ফিরতে মেয়েটার তো এতটা লেট হয় না গো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text">তাই তো! কী হল বল তো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">ওদের স্যারকে একটা ফোন করো না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text">হ্যাঁ হ্যাঁ করছি। আমার ফোনটা আবার কোথায় গেল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">ঐ দেখ টেবিলে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text"><span class="inline-dir">(ফোনটা হাতে নিয়ে স্যারকে ডায়াল করে। রিং হচ্ছে কিন্তু কেউ ফোন তুলল না।)</span> … রিং হচ্ছে কিন্তু তুলছে না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">আবার করো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text"><span class="inline-dir">(রিং হচ্ছে)</span> … ফোনে পাচ্ছি না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">তুমি ওর বান্ধবী টিনার বাড়িতে একটা ফোন করো না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাব :</div>
+                <div class="text">আচ্ছা আচ্ছা করছি, তুমি একটু শান্ত হও গিন্নি। <span class="inline-dir">(ডায়াল করে। রিং হচ্ছে। ঐ প্রান্তে টিনার মা ফোন ধরে)</span> … হ্যালো! … আপনার মেয়ে টিনা বাড়ি ফিরেছে? … অ্যাঁ এক ঘন্টা হয়ে গেল! … আজকে আগেই ছুটি দিয়েছে! <span class="inline-dir">(ফোনটা রাখে)</span> …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">কী বলল গো?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text">আজ নাকি অনেক আগে ছুটি হয়েছে! টিনা তো ফিরে গেছে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">ও গো, তুমি একটু এগিয়ে দেখ না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text">হ্যাঁ হ্যাঁ যাচ্ছি! তাড়াতাড়ি টর্চটা দাও তো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">দিচ্ছি দিচ্ছি! <span class="inline-dir">(ঐ ঘর থেকে টর্চ নিয়ে আসে।)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বাবা :</div>
+                <div class="text">কী যে হল! <span class="inline-dir">(টর্চটা হাতে নিয়ে বেরিয়ে যায়।)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">মা :</div>
+                <div class="text">সাবধানে যেও। শোন, দাদাকে ডেকে নিও! দুগ্গা দুগ্গা! <span class="inline-dir">(তারপরে রান্না ঘরে চলে যায়।)</span></div>
+            </div>
+
+            <div class="stage-dir">খণ্ড চিত্র/৫ : পার্টি অফিস। ডাকসাইটে নেতা কাম প্রোমোটার কাম MLA টেবিলের উপর পা তুলে চেয়ারে বসে ফোন করছে। হাতে সিগারেট ও মদের গ্লাস। এই সময় ঘরে ঢোকে পার্টির ছেলে হাতকাটা দিলীপ।</div>
+
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text"><span class="inline-dir">(ফোনে)</span> … কী অসীম বাবু! জমি নিয়ে কী ভাবলেন! ……… আচ্ছা মশাই তো আপনি! বাপ মরলেও তো এখন কেউ এত দুঃখ পায় না! একটা জমির জন্য …! ....... ভেবে দেখুন একবার, ভালো দাম দেব, টপ ফ্লোরে একখানা ফ্ল্যাট দেব! আর কী চাই এই বয়সে। ……. আর হ্যাঁ উপরি হিসেবে আপনার মেয়েকে নিরাপত্তাও দেব। ….… হুমকি! হুমকি দেব কেন! আজকাল যা দিনকাল একটু নিরাপত্তার তো দরকার হয় নাকি! …… … <span class="inline-dir">(গম্ভীর হয়ে)</span> দেবেন না তাহলে …! …… বেশ। তাই হবে। <br><span class="inline-dir">(এমন সময় ঘেমে নেয়ে ছুটতে ছুটতে ঘরে ঢোকে দিলীপ। কিছু বলতে চাই কিন্তু হাতের ইশারায় তাকে থামিয়ে দেয় নেতা।)</span><br> আর কী করা যাবে বলুন! আমার ছেলেপিলেগুলোর একটু খাটনি হবে আর কী! আমি তো আবার দয়ার শরীর। ওদের কিছু হলে আবার আমি ঠিক থাকতে পারি না জানেন! বেশ সময় মতো দেখা হবে। <span class="inline-dir">(গুনগুন করে গান শুরু করে)</span> ‘হরি দিন তো গেল সন্ধ্যা হল, পার করো আমারে।’<br>… <span class="inline-dir">(ক্রুদ্ধ হয়ে)</span> এই, কী হল রে! কুত্তার মতো ছুটে আসছিস!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দিলীপ :</div>
+                <div class="text">… দাদা, আমাকে বাঁচান!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">… <span class="inline-dir">(মুখ ভেংচে)</span> বাঁচান! বাঁচান! কী বাঁচাব শুনি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দিলীপ :</div>
+                <div class="text">… দাদা আমাকে, আমাকে …!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">তোর কী হয়েছে!?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দিলীপ :</div>
+                <div class="text"><span class="inline-dir">(হাঁফাতে হাঁফাতে)</span>… মুখ বেঁধে অন্ধাকারে টেনে নিয়ে গিয়েছিলাম …… !</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">কী টেনে নিয়ে গিয়েছিলি?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দিলীপ :</div>
+                <div class="text">এক শালিকে! … কিন্তু শালি খুব তড়পাচ্ছিল। …. টুঁটি চেপে …. … তারপর দেখছি শালি আর নড়ে না … ! ... দাদা আমাকে বাঁচান …!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">যত সব হারামিগুলো আমার কাছে এসে জুটেছে! … ভোটের সময় যত চুলকানি তোদের! যা পারবি না, তা করিস কেন! শালা হারামি! <span class="inline-dir">(কাছে গিয়ে দিলীপকে থাপড়ে দেয়)</span> … তোদের এত চুলকানি কীসের! কীসের এত চুলকানি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দিলীপ :</div>
+                <div class="text">… না দাদা, ভুল হয়ে গেছে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">শান্তিতে ভোটটাও করতে দিবিন্দ্রা! কে কোথায় মাল ফেলে আসবে, আর সামলাতে হবে আমাকে! … কে ছিল মালটা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">দিলীপ :</div>
+                <div class="text">… ঐ পাড়ার খগনার বিটি …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">… <span class="inline-dir">(বড়বাবুকে ফোন লাগিয়ে)</span> …<br><span class="inline-dir">(ফোনের ঐ পারে বড়বাবু। মঞ্চের একপাশে দেখা যাবে। টেবিলেই বসে ছিল। নেতার ফোন আসায় ড়তাক করে লাফিয়ে দাঁড়িয়ে যায়, বাকিদের ধমকে দিয়ে চুপ করতে বলে ফোনটা ধরে।)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text"><span class="inline-dir">(অমায়িক ভঙ্গিতে)</span>… হ্যাঁ স্যার!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">কেমন আছেন?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">কী যে বলেন! আপনার আশীর্বাদ পেলে কেউ কি আর খারাপ থাকে! (হেঃ হেঃ)</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">কিন্তু খারাপ তো আছি আমি মশাই!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text"><span class="inline-dir">(উদ্বিগ্ন হয়ে)</span> খারাপ! না, মানে কেন! আমরা থাকতে আপনার …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">সব লোক কি আর আপনার মতো বুঝছে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">…<span class="inline-dir">(রাগ দেখিয়ে)</span> কে বুঝছে না বলুন তো? শালা হারামির যদি ছাল ছাড়িয়ে না নিই!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">না না, ছাল ছাড়াতে গিয়ে আপনার নাদুস নুদুস চেহেরাটা আবার টুসকে যাবে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">হেঃ হেঃ যা বলেছেন। আপনি খুব রসিক মানুষ তো।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">আমি তো আবার দয়ার শরীর। মশা মারতেও কষ্ট হয় জানেন!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">… তো ছাল ছাড়াব বলছেন!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">কেঁচো মারার জন্য নুনই তো যথেষ্ট।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়ববাবু :</div>
+                <div class="text">তা তো ঠিক, তা তো ঠিক। কিন্তু হারামিটা কে বলুন তো?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">তেলি পাড়ার অসীম হালদার। খুব হুজ্জুতি করছে …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">ও ঐ বুড়ো ভামটা! বহুত ঢ্যামনা মাল আছে। তবে চিন্তা করবেন না। আমরা থাকতে চিন্তা কি! দিয়ে দেব একটা রেফ কেস …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">… রেফ কেস! মশা মারতে কামান দাগবেন! তবে আপনি যা ভালো বুঝবেন, করেন।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">হেঃ হেঃ!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">আর হ্যাঁ আমার এক হারামজাদা ছেলে ইয়ে করতে গিয়ে …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text"><span class="inline-dir">(চোখে মুখে আদি রসের ছাপ)</span> …ইয়ে করতে গিয়ে …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">… মেরে ফেলেছে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text"><span class="inline-dir">(চমকে উঠে)</span> মেরে ফেলেছে! … এ্কটু তো ক্যাচাল হবেই মশাই।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">আপনি থাকতে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">না না, আমি থাকতে চিন্তার কিছু নেই! কিন্তু বুঝতেই পারছেন -- নারী সংগঠন, মানবাধকার কমিশন, মিডিয়া … কত দিক আমাদের সমালাতে হয়! আমার দিকটাও যদি …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">ঠিক আছে ঠিক আছে। আপনার পকেটও সামলে দেব।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">হেঃ হেঃ! আপনি না মশাই বড় রসিক লোক! তো এই রেফটায় কি অসীম বাবুর প্যান্টের চেন খুলিয়ে দেব?</div>
+            </div>
+            <div class="stage-dir">(দুজনেই হাসতে হাসতে থাকে)</div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text">আপনিও তো কম যান না মশাই! কোথাকার মাল কোথায় ঢুকিয়ে দিচ্ছেন!<br>বাই দা ওয়ে আপনি ইলিশটা পেয়েছেন তো? সকালেই পাঠিয়েছিলাম …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বড়বাবু :</div>
+                <div class="text">আর কতকাল কাঁটা বাছব বলুন! এবার একটু …</div>
+            </div>
+            <div class="stage-dir">(ধীরে ধীরে কথার ভলিউম কমবে।)<br>(মঞ্চের আলো নিভে যাবে।)</div>
+
+            <h2 class="subtitle">দ্বিতীয় দৃশ্য</h2>
+            <div class="stage-dir">১৪ই আগস্ট। রাতের বেলা। হালকা আলোয় এক অশীতিপর বৃদ্ধ ইজি চেয়ারে দোল খেতে খেতে টিভি দেখছে। Exodus News থেকে সংবাদ পরিবেশিত হচ্ছে।</div>
+
+            <div class="dialogue">
+                <div class="speaker">সংবাদ পাঠিকা :</div>
+                <div class="text">… বিশেষ বিশেষ সংবাদ আরেকবার – সদ্য প্রকাশিত জাতিসংঘের রিপোর্ট অনুসারে বেকারত্ব, ক্ষুধা ও নারী নির্যাতনে ভারত তৃতীয় বিশ্বের অনেক দেশকেও পেছনে ফেলে দিয়েছে।<br>বিরোধীরা এ নিয়ে সংসদের চলতি বাদল অধিবেশনে সরব হয়েছে। তুমুল হই হট্টগোলের কারণে লোকসভার মাননীয় অধ্যক্ষ আজকের অধিবেশন মুলতুবি করতে বাধ্য হন।<br>আজকেও সুপ্রিমকোর্টে অভয়ার ধর্ষণ ও খুনের শুনানি স্থগিত হয়ে গেছে। মহারাষ্ট্রের পাঁচজন পেঁয়াজ চাষী আত্মহত্যা করেছেন। পশ্চিমবঙ্গের চাকরি প্রার্থীদের আমরণ অনশন আজ নিরানব্বই দিনে পা দিল।<br>স্বাধীনতার মহোৎসব উপলক্ষ্যে প্রধানমন্ত্রী ও রাষ্ট্রপতি দেশবাসীকে স্বাধীনতার রক্তিম শুভেচ্ছা জ্ঞাপন করেছেন। দেশের বিকাশ ও উন্নয়নে দেশবাসীর স্বতস্ফূর্ত অংশগ্রহণকে সাধুবাদ জানিয়েছেন।<br>আবহাওয়ার খবর – আবহাওয়া দপ্তর জানিয়েছে বঙ্গোপসাগরে তীব্র আকারে নিম্নচাপ ঘনীভূত হচ্ছে। যে কারণে ভারতবর্ষের আকাশে কালোমেঘের ঘনঘটা। নমস্কার।</div>
+            </div>
+            <div class="stage-dir">(মঞ্চের আলো বন্ধ হবে।)</div>
+
+            <h2 class="subtitle">তৃতীয় দৃশ্য</h2>
+            <div class="stage-dir">১৫ই আগস্ট। স্বাধীনতা দিবস। সকাল বেলা। চারিদিকে স্বাধীনতার মহোৎসব পালনের আয়োজন। সেই রকই এক আয়োজন করেছে ‘এসো ভাট বকি’ ক্লাব। সেই অনুষ্ঠানের আজ প্রধান অতিথি এই অঞ্চলের MLA সাহেব। আজ আবার MLA সাহেবের জন্মদিনও বটে। নেতার জন্মদিন স্বাধীনতাকে আরো মহিমান্বিত করেছে। জন্মদিন উপলক্ষ্যে MLA সাহেব গরীব দুঃস্থদের বস্ত্র ও খাবারের প্যাকেট বিতরণ করবেন।</div>
+
+            <div class="dialogue">
+                <div class="speaker">সঞ্চালক :</div>
+                <div class="text">… পতাকা উত্তোলন হয়ে গেছে। MLA সাহেবের আসতে একটু লেট হবে। তাই তাঁকে ছাড়াই পতাকা তুলতে আমরা বাধ্য হলাম。<br>আজ সাতাত্তর তম স্বাধীনতা দিবস। বহুকষ্টের এই স্বাধীনতা আমরা একদিনে পাইনি। কত শহীদের রক্তে আজ আমরা এই দিনটিকে পেয়েছি। কত মায়ের কোল খালি হয়ে গেছে! কত বাবার বুক ফাঁকা হয়ে গেছে! সেই স্বাধীনতা রক্ষা করা আমাদের পবিত্র দায়িত্ব কর্তব্য। শহীদের রক্ত, হবে নাকো (ব্যর্থ) …<br><span class="inline-dir">(হঠাৎ মাইকে বেজে উঠল হিন্দি গান – বিড়ি জ্বালাইলে জিগার সে পিয়া…! সঞ্চালক, সেক্রেটারি, প্রেসিডেন্ট গানের তালে দুলছে। এমন সময় জনৈক দর্শক শ্রোতা গালিগালাজে ওদের চটকা ভাঙে। )</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জনৈক দর্শক :</div>
+                <div class="text">… শালারা শহীদের রক্তেও বিড়ি জ্বাল্যা নিল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সঞ্চালক :</div>
+                <div class="text"><span class="inline-dir">(বিব্রত হয়ে)</span> এ.. এ.. থামা থামা! … কে আছিস থামা! ….. <span class="inline-dir">(গান বন্ধ হলে)</span> … ভেরি ভেরি সরি! এক্সট্রিমলি সরি! যান্ত্রিক গোলযোগের জন্য দুঃখিত। বুঝতেই পারছেন সব চ্যাঙড়ার দল! সরি সরি …। এবার আমরা একে একে শহীদ বেদিতে পুষ্প দেব। শহীদ বেদীতে এবার পুষ্পার্ঘ্য দেবেন …<br><span class="inline-dir">(এমন সময় সভায় MLA সাহেবের পদার্পণ। উল্লাস ধ্বনি।) (MLA কে দেখে)</span> …আমাদের কী সৌভাগ্য! এইমাত্র MLA সাহেব এলেন। আজ আমরা আমাদের মধ্যে পেয়েছি গেছি আমাদের মহান নেতাকে। তাঁর মূল্যবান সময় বের করে তিনি আজ আমাদের ক্লাব এসো ভাট বকি-তে এসেছেন। নেতার নামে জয়ধ্বনি হয়ে যাক। জয় মহান নেতা বটকৃষ্ণ বাবুর জয়! <span class="inline-dir">(সমস্বরে)</span> জয়। তাঁর হাতে সময় খুব অল্প। তাঁকে দ্রুত বেরিয়ে যেতে হবে। বুঝতেই পারছেন তিনি আমাদের কাছের মানুষ, কাজের মানুষ। কত সভাতে তাঁকে এ্যাটেন্ড করতে হবে। তাঁকে ব্যাচ পরিয়ে বরণ করে নেবেন আমাদের ক্লাবের সেক্রেটারি। সহযোগিতায় আমাদের সভাপতি। …<span class="inline-dir">(বরণ করা হল)</span> …. <span class="inline-dir">(হাততালি)</span> … বরণ পর্ব শেষ হল। <span class="inline-dir">(ছবি তোলার জন্য মঞ্চে হুড়োহুড়ি)</span><br>এবার MLA সাহেব শহীদবেদীতে পুষ্পার্ঘ্য অর্পণ করবেন। মহান নেতাকে অনুরোধ করছি পুষ্পার্ঘ্য অর্পণের জন্য। সহযোগিতায় সেক্রেটারি সাহেব।<br><span class="inline-dir">(MLA সাহেব শহীদবেদীতে পুষ্প দিলেন।)</span> জয় মহান নেতার জয়। <span class="inline-dir">(সমস্বরে)</span> জয়。<br><span class="inline-dir">(হাতের ইশারায় সেক্রেটারি মাইক চাইল)</span> এবার মাইক তুলে দিচ্ছি সেক্রেটারি সাহেবের হাতে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সেক্রেটারি :</div>
+                <div class="text">এসো ভাট বকি ক্লাবের পক্ষ থেকে MLA সাহেবকে ধন্যবাদ জানাই। তাঁর মহার্ঘ্য সময় বের করে তিনি আজ এসেছেন। মহান নেতার জন্য হয়ে যাক একটা হাততালি。<br><span class="inline-dir">(দর্শক-শ্রোতাদের দিকে তাকিয়ে)</span> মনে রাখবেন আজ আমাদের মহান নেতার মহান জন্মদিন। তাই আমরা ‘এসো ভাট বকি’ ক্লাবের পক্ষ থেকে আমাদের প্রিয় নেতার জন্মদিন পালনের জন্য একটা কেকের ব্যবস্থা করেছি। আপনাদের জ্ঞাতার্থে আরো জানাই, এই কেক দিয়ে সাহায্য করেছে আমাদের সদস্য অর্পণ। পিরতলা মাজারের নিকটে তার দোকান Happy Time এর কেক স্বাদে গুণে অতুলনীয়। জন্মদিন, গায়ে হলুদ, বিবাহবার্ষিকী যে কোনো উপলক্ষ্যে অর্ডার করুন কেক। Happy Time এর জন্য হয়ে যাক একটা হাততালি।<span class="inline-dir">(হাততালি)</span> …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জনৈক দর্শক :</div>
+                <div class="text">শালারা এ্যাডও করে নিল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সেক্রেটারি :</div>
+                <div class="text">…. কেক কাটার জন্য MLA সাহেবকে অনুরোধ করছি। উনাকে কেক কাটতে সহযোগিতা করবেন আমাদের ক্লাবের সভাপতি。<br><span class="inline-dir">(সভাপতির সহযোগিতায় নেতা মশাই কেক কাটলেন এবং তিনি ক্লাবের সেক্রেটারি ও সভাপতিকে খাইয়ে দিলেন। সেক্রেটারিও MLA সাহেবকে কেক খাইয়ে দিলেন। সমস্বরে সবাই গেয়ে উঠল – Happy birthday to you … )</span><br>আমরা এখন আমাদের প্রিয় নেতার কাছ থেকে কিছু শুনতে চাই। কিছু বলার জন্য নেতা সাহেবকে অনুরোধ করছি।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text"><span class="inline-dir">(হাত নেড়ে)</span> সকলকে ধন্যবাদ। সকলকে স্বাধীনতা মোচ্ছবের … মহোৎসব, মহোৎসবের শুভেচ্ছা জানাই। আপনারা ভালো আছেন তো? কী সবাই ভালো তো! আপনারা আছেন বলেই আমি আছি। আপনাদের গায়ে বস্ত্র থাকলে, আমার লজ্জা নিবারণ হয়। …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জনৈক দর্শক :</div>
+                <div class="text">সব পকেটে পুরে শালা লজ্জা দেখাচ্ছে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">নেতা :</div>
+                <div class="text"><span class="inline-dir">(নেতা ক্রুদ্ধ চোখে সেক্রেটারির দিকে তাকায়। আবার কথা শুরু করে)</span> … আপনাদের পেটে অন্ন পড়লে, আমার পেট ভর্তি হয়। আপনাদের মাথায় ছাদ থাকলে, শান্তিতে আমার ঘুম হয়। আপনাদের আশীর্বাদে ঈশ্বর আমাকে অনেক কিছুই দিয়েছেন। ভগবান কোনো কিছু দিতেই বাকি রাখেননি। যা কমতি ছিল, এই বছরে সেটাও আপনাদের অনুপ্রেরণায়, না মানে আপনাদের ভালোবাসায় পেয়ে গেছি। বিরোধী দলকে আপনারা যেভাবে নমিনেশন ফাইল করতে দেননি, তার জন্য সকলকে আবার ধন্যবাদ। এইভাবেই আপনারা আমার পাশে থাকুন। তাহলেই দেখবেন আমি আছি আপনাদের পাশে। <span class="inline-dir">(হাততালি)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">জনৈক দর্শক :</div>
+                <div class="text">পাশে থাকার নমুনা তো দেখছি! শালার মুখে শুধু বাতলিং! পাশে আছি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">প্রেসিডেন্ট :</div>
+                <div class="text">এই কে রে! কে গাল দিলি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সেক্রেটারি :</div>
+                <div class="text">ঐ তো, ঐ তো লাল জামা।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">প্রেসিডেন্ট :</div>
+                <div class="text">তুলে আন তো শালাকে! <span class="inline-dir">(ক্লাবের কয়েকটি ছেলে কলার ধরে টানতে টানতে ওকে ক্লাব ঘরের পেছন নিয়ে যায়।)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সঞ্চালক :</div>
+                <div class="text"><span class="inline-dir">(সঞ্চালক আবার মাইক হাতে তুলে নিল।)</span> না না, আপনারা ব্যস্ত হবেন না। শান্ত হয়ে বসুন। এসব বিরোধীপক্ষের ষড়যন্ত্র! তবে বিরোধীকে শায়েস্তা করার চুলকানি মন্ত্র আমাদের জানা আছে। জয় বটকৃষ্ণ বাবুর জয়। <span class="inline-dir">(সমস্বরে)</span> জয়। আমাদের বিনয়ী মহানুভব MLA সাহেব নিজের মুখে ঘোষণা করতে পারলেন না। কারণ তিনি প্রচার পছন্দ করেন না। তাঁর জন্মদিন উপলক্ষ্যে আজ বিকেলবেলা তিনি গরীব, দুঃখী, নিরন্ন, ক্ষুধার্ত, ভিখারি, দুঃস্থদের মধ্যে বস্ত্র ও খাবারের কিছু প্যাকেট তুলে দেবেন। তাঁর দয়ার শরীর। <span class="inline-dir">(সমস্বরে জয় বটকৃষ্ণ বাবুর জয়। জয়।)</span> ভগবান তাঁকে অঢেল দিয়েছেন। ভগবান তাঁকে ভালোবাসে। আর তিনি ভালোবাসেন গরীব দুঃখীকে। <span class="inline-dir">( হাততালিতে সবাই ফেটে পড়ল। সমস্বরে জয় বটকৃষ্ণ বাবুর জয়। জয়। MLA সাহেব গদগদ ভক্তিতে জনতার উদ্দেশ্যে জোড়হাত করলেন। MLA বেরিয়ে গেলেন। পেছনে ছুটল সেক্রেটারি আর প্রেসিডেন্ট।)</span><br>আজকের অনুষ্ঠানের প্রভাতী পর্ব এখানেই শেষ হল। বিকেল চারটে থেকে বস্ত্র ও খাবারের প্যাকেট বিতরণ হবে। সন্ধ্যে থেকে শুরু হবে কালচারাল প্রোগ্রাম। <span class="inline-dir">(দুষ্টুমি চোখে)</span> আর রাতে? রাতে কী আছে? রাতে আছে বিশেষ আকর্ষণ অর্কেষ্ট্রা ও মিস শেফালির নাচ。<br><span class="inline-dir">(দর্শক-শ্রোতা হাততালিতে ফেটে পড়ল। অতঃপর মাইকে শুরু হয়ে গেল – আভি তো পার্টি শুরু হুয়ে হ্যাঁয় … । কিছুক্ষর পর মঞ্চের আলো বন্ধ হবে।)</span></div>
+            </div>
+
+            <h2 class="subtitle">চতুর্থ দৃশ্য</h2>
+            <div class="stage-dir">(১৫ আগস্টের বিকেল। বৈঠকে পেপার পড়তে পড়তে চা খাচ্ছিলেন বীরেনবাবু। রেডিওতে গান বাজছে – ‘পথে এবার নামো সাথী, পথেই হবে পথ চেনা’। লতিব সাইকেলে করে বাজারের দিকে যাচ্ছে।)</div>
+
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">… এই লতিব! <span class="inline-dir">(রেডিওটা অফ করে)</span> এই লতিব! একটু চা খেয়ে যা。 <span class="inline-dir">(লতিব এগিয়ে আসে। পাশে রাখা চেয়ারে বসে।)</span><br>কোথায় যাচ্ছিলি?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">লাইব্রেরি যাচ্ছিলাম কাকা।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(দরজার দিকে তাকিয়ে)</span> কৈ গো শুনছ! লতিব এসেছে। এক কাপ চা দিয়ে যাও।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কেমন আছেন কাকা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">আমাদের আর থাকা! তুই কেমন আছিস বল?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">টিউশন আর আব্বার চাষের মুনিষগিরি করে দিব্যি চলছে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">দিব্যি থাকার মানে কি বুঝি না রে লতিব!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কেন কাকা! ছেলেপিলেদের নিয়ে নাটক, গান, কবিতা … এসব নিয়েই তো ব্যস্ত। খারাপ থাকার সময় কোথায়!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">সংসার, পেট, পরন, …?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">তার জন্য বুঝি খারাপ থাকতে হয়! একসঙ্গে দুটো জামাও পরতে পারব না, একসঙ্গে দু থালা ভাতও খেতে পারব না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(বিরক্ত হয়ে)</span> প্রয়োজন বলে একটা কথা আছে নাকি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">হ্যাঁ অবশ্যই আছে। প্রয়োজন আছে পুষ্টিকর খাবারের, মানানসই উপযুক্ত কাপড়ের। প্রয়োজন -- বাসস্থান, চিকিৎসা, শিক্ষা, বিনোদনের। কিন্তু নেই নেই বলে চিৎকার করে কি পাওয়া যাবে, না হাত পেতে ভিক্ষা নিয়ে এর সমাধান হবে! নিশ্চয় না।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">… কিন্তু কিছু তো একটা করতে হবে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">সেই চেষ্টাতেই তো আছি কাকা। তবে একা নয়, আরো অনেককে নিয়েই সেই চেষ্টায় আছি।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">চেষ্টা কর, দেখ কী হয়! আচ্ছা তোর আব্বা কেমন আছে রে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">আব্বা মোটামুটি আছে। তবে আজকাল আমাকে নিয়ে একটু হতাশায় ভোগেন।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">… <span class="inline-dir">(ভ্রূ কুঁচকে)</span> ওটা শিবু নয়!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">হ্যাঁ, শিবু কাকাই তো মনে হচ্ছে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(গলা উঁচিয়ে)</span> এই শিবু, এদিকে আয়। <span class="inline-dir">(শিবু কাছে এলে)</span> আবার কোথায় যাচ্ছিস রে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">বটতলায় আজ অনুষ্ঠান আছে গো।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">স্বাধীনতার?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">হ্যাঁ গো। স্বাধীনতার মহোৎসব যে।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">তো তুই একদিনও বসতে শিখলি না! আজকের দিনটা অন্তত বস। আজকে স্বাধীনতা রে পাগলা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">বসলে কি আর পেট চলবে গো দাদা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">সকালে বেরিয়ে এই তো ঢুকলি! পেটকে কি দৌড় করাতে চাইছিস, না একদিনেই …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">না কাকা, একদিনে সাতমহলা বাড়িও তুলতে চাইছে না, প্রতিদিন বিরিয়ানি খেয়ে পেট খারাপও করতে চাইছে না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">মানে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">মানে তো খুব সোজা কাকা। কিন্তু এই বেতের চেয়ারে বসে মানেটা তো কেউ করতেও চায় না, বুঝতেও চায় না। দরদ কিন্তু ষোলো আনা সবাই দেখায়!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">আচ্ছা দরদ না হয় দেখালাম না কিন্তু এভাবে কাজ করলে ওর শরীরটা থাকবে! তুই বল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text"><span class="inline-dir">(বৈঠকের মেঝেতে বসে পড়ে)</span> আর শরীর! কী হবে এই শরীর রেখে বলো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">শুনলেন তো কাকা! শিবু কাকার ঐ শরীরে রাখারই বা আর কী বাকি আছে! যে টুকু বাকি আছে তা টেকাতে গেলে দু বেলা কেন, সারাবেলা কাজ করেও কুল হবে না। ঐ দিনমজুরি আর বাদাম বিক্রি করে ক টাকা পায়!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">লতিব তোর কথার আগাপাশতলা থাকে না। আর সব কথাতেই তোর এত ঝাঁঝ কেন রে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কাকা অধিকারের কথা বলতে গেলেই তো মানুষ খারাপ হয়! প্রতিক্রান্তিক বলে তাকে দেগে দেওয়া হয়।</div>
+            </div>
+            <div class="stage-dir">(কাজের মেয়ে চা নিয়ে আসে।)</div>
+            <div class="dialogue">
+                <div class="speaker">কাজের মেয়ে :</div>
+                <div class="text">চা লন!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(উঠে দাঁড়িয়ে)</span> দাও, আমাকে দাও。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">এই ক্ষেপি তোর জেঠি কী করছে রে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">কাজের মেয়ে :</div>
+                <div class="text"><span class="inline-dir">(বিরক্তি ভরে)</span> জেঠি আবার কী করবে! বাতের ব্যথায় তো জান কাহিল! আপনি তো চায়ের অর্ডার কর‍্যাই খালাস!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">তোর খুব কথা হয়েছে ক্ষেপি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">কাজের মেয়ে :</div>
+                <div class="text">হ, আমার কথাডাই আপনার চোখে পড়ে! <span class="inline-dir">(ফিরে যাওয়ার জন্য দরজার দিকে পা বাড়ায়)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">… এই শোন শোন …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">কাজের মেয়ে :</div>
+                <div class="text">তাড়াতাড়ি কন …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">বর্ণালী কী করছে রে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">কাজের মেয়ে :</div>
+                <div class="text">ছোট মেমের সময় কোথায়! ফোন থ্যাকা তো মুখই তুলতে পারে না! সব সময় গুজুর গুজুর আর ফুসুর ফুসুর!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">ওকে গিয়ে বলিস তো, দাদু ডাকছে। আজকাল ছেলেপিলেদের এই এক দোষ! মোবাইল আর মোবাইল!</div>
+            </div>
+            <div class="stage-dir">(কাজের মেয়ে গনগন করতে করতে ভেতরে চলে যায়।)</div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">বর্ণালী কে কাকা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">নাতনি। বড় ছেলের মেয়ে। গতকাল এসেছে। এখনকার প্রজন্ম নাকি মোবাইলের সমাজেই ঝড় তোলে! <span class="inline-dir">(লতিব হাসে)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(চা নিয়ে আবার বসে।)</span> সোস্যাল নেটওয়ার্ক-এ কাকা! ওখানে তো ওদের প্রচুর ফ্রেন্ড। কিন্তু প্রিয়জনের বা নিজেরই শেষযাত্রায় লাশ বইবার জন্য এদের চার জন লোক জোটে না! তখন কিন্তু এই শিবুকাকারাই ভরসা! কৈ গো শিবু কাকা এসো, ভাগ করে একটু চা খাই।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">না কাকা তুমি খাও।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">একাই খাব বলছ! <span class="inline-dir">(হেসে)</span> বেশ তাহলে তোমার ভাগের অর্ধেক আর আমার ভাগের অর্ধেক মিলিয়ে এক কাপ চা আমিই খাই。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">খাও কাকা。 এই দেখ মাঠে কাজ থেকে ফিরে ভাত খেয়েই আমি আসছি。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(চা খেতে খেতে আগের কথার রেশ ধরে)</span> কী যেন বলছিলাম –</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">অধিকারের কথা …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">… হ্যাঁ হ্যাঁ অধিকারের কথা。 পাতের ভাত জোটাতে আপনাকেও যদি দুবেলা এভাবে বেরোতে হত তাহলে বুঝতেন অধিকার, বিনোদন, অবকাশ আর ভুখা পেটের ফারাক। তাহলে বুঝতেন স্বাধীনতার এত বছর পার করেও হাভাতে মানুষগুলো দুটো পয়সার জন্য, পেটের জন্য আপনারা যেখানে পতাকা তোলেন, সেখানে গিয়ে জাতীয় সঙ্গীতের সঙ্গে ওরা কণ্ঠ না মিলিয়ে দোকান দেয় কেন。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">সেখানে আমার কী করার আছে বল! সবই তো ভগবানের কৃপা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(উঠে পড়ে)</span> ভগবান শুধু আপনাদেরকেই কৃপা করেন! আর আমাদের দিকে রোষানলে তাকিয়ে থাকেন! তাই না! আচ্ছা আপনি তো এত দিন সর্বহারার হয়ে রাজনীতি করেছেন, তো আপনি কী করেছেন? গরীবের ভাগ্য তো উপরওয়ালার হাতে ছেড়ে দিয়েছেন! কিন্তু নিজের ভাগ্য নিজের আখের নিজের হাতেই গুছিয়েছেন, তাই না! হিসেব দিতে পারবেন কী কী করেছেন আপনারা? আর শিবু কাকারাই বা কী পেল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">কাকাবাবু আমাদের আর পাওয়া! কত সরকারই তো এলো গেল! কিন্তু কোনো দরকারই তো মিটল না! হ্যাঁ গেল বছর একটা ত্রিপল পেয়েছিলাম。 পায়খানা তো পাওয়ার কথা ছিল কিন্তু …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">… প্রধান খেয়ে ফেলেছে! <span class="inline-dir">(শিবু, লতিব দুজনেই হেসে ওঠে)</span><br>হ্যাঁ এভাবে নিজেরাই সব খেয়ে আপনারা উপওয়ালার নামে নালিশ করেন – <span class="inline-dir">(ব্যঙ্গের স্বরে)</span> আমরা কী করব বলো! সবই উপরওয়ালার লীলাখেলা। কাউকে দেন আর কারো কাছ থেকে কেড়ে নেন।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">দেখ লতিব সব কিছুকে গুলিয়ে দিস না।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">গুলিয়ে তো আমরা দিই না। আপনারাই তো উপরওয়ালার নাম করে ভুড়িভর্তি করেন。 ভুড়িভর্তির পরে যে ঢেকুরটা তোলেন, তা উচ্ছিষ্ট রূপে বিলিয়ে আবার ঐ উপরওয়ালেরই নাম নেন。 কাকা এত পুণ্যের পরও শান্তির ঘুম হয় না কেন, একবার ভেবে দেখেছেন?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">তুই এত লিঙ্কলেস কথা বলিস কেন বল তো?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">লিঙ্কলেস! আমার কথা লিঙ্কলেস নয় কাকা, আপনাদের এই পরগাছা জীবনটাই যে রুটলেস। আপনাদের যদি শেকড় থাকত, তাহলে অন্যের শ্রমে ভাগ বসাতে হত না! ঐ শেকড় দিয়েই নিজের কর্ষিত জমি থেকে জীবনের রস সংগ্রহ করে নিতেন。 আর দিনশেষে … শ্রমে ভেজা দেহমনে শান্তির ঘুমও হত।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">তবে কি জানো কাকা, ঘুম কি আমাদেরই হয়! হয় না গো। বিছানায় শুয়ে … ফুটো খড়ের চালের ফাঁক দিয়ে চাঁদের আলো ঢোকে … কিন্তু চাঁদ দেখা হয় না。 চাঁদ দেখতে ইচ্ছে করে না! ঘুরে ফিরে চোখ চলে যায় চালের বাতার দিকেই。 <span class="inline-dir">(চোখে জল আসে)</span> ভাবি … আমার এই ক খানা হাড্ডির ভার কি ঐ বাতাগুলো নিতে পারবে না! বলো কাকা পারবে না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">কী আবোল তাবোল বকছিস রে শিবু!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(যন্ত্রণা দগ্ধ হয়ে বলে)</span> কোন যন্ত্রণা থেকে এই সব কথা মুখ থেকে বের হয় বুঝতে পারছেন! ঐ নিরন্ন হাড্ডিসার মানুষগুলোর যন্ত্রণা আপনারা কোনো দিন বোঝার চেষ্টা করেছেন! একসময় তো চুটিয়ে রাজনীতি করেছেন। কিন্তু বোঝার চেষ্টা করেছেন তাদের যন্ত্রণা, তাদের ভুখা পেটের জ্বালা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(উঠে পড়ে)</span>… আমরা কি মানুষের জন্য কিছুই করিনি! তাদের কথা কিছুই ভাবিনি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">আচ্ছা কাকা, আপনি বলুন তো – কিছু না করেও আপনি কেন এত জমির মালিক? আপনি জমিদার! কিন্তু শিবুকাকারা সারাদিন উদয়াস্ত পরিশ্রম করেও শুধু দিনমজুর, মুনিশ, লেবার, হকার, পাটখাট্টা হয়েই সমাজে থেকে গেল! তাহলে সর্বহারাদের জন্য কী করলেন আপনারা! রাজনীতি! না না, আসলে ভান করে গেছেন。 ওটা ছিল আপনাদের ভাননীতি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(সজোরে)</span> না লতিব, আমরা কোনো ভান করিনি। আমাদের আদর্শ ছিল, মূল্যবোধ ছিল! এখনো আছে! আমরা ভুঁইভোড় নই! মানুষই তো আমাদেরকে বুঝল না。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">আর কত বছর লাগত আপনাদেরকে বুঝতে! আর কটা ভোট বৈতরণী পার করলে আপনারা মানুষের জন্য কিছু করার সুযোগ পেতেন! আমাদের কেউ বুঝল না -- এই অহঙ্কারই মানুষকে শেষ করে দেয়। আমরা ঠিক, সবাই ভুল। তাই না! তারপর ধীরে ধীরে আপনারা হয়ে গেছেন সমাজ বিচ্ছিন্ন, সিনিক।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">লতিব তুইও কি সিনিক হয়ে যাচ্ছিস না! ধনীদের দেখে তোর এত গাত্রদাহ কেন!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">সিনিক কিনা অবশ্যই সেই বিচার করবে সময়。 আর ওদের ঐ কুক্ষি করা, চুরি করা ধনসম্পদ তো অনধিকার দখলবৃত্তির কাঙালিপনা。 তা দেখে কেন গাত্রদাহ হবে! দয়া হয়! আমরা অর্থনৈতিক ভাবে সর্বহারা কিন্তু ওরা? ওরা যে চেতনিক সর্বহারা। ওদেরকে দয়া হয়! দয়া!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">দয়া মানে?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">এই যে আপনি আজ ভুড়িতে আবর্জনা ভরে যখন চলতে পারেন না, তখন কোনো হাড় জিরজিরে কঙ্কালকে দেখে আপশোষ করেন – ইস আমি যদি ওর মতো স্লিম হতে পারতাম! কী পরিহাস তাই না কাকা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text"><span class="inline-dir">(হেসে)</span> কী যে বলেন ছোটো কাকা! ইচ্ছে করে কি কেউ রোগা হতে চাই!</div>
+            </div>
+            <div class="stage-dir">(ফ্যাশেনেবল পোশাকে বর্ণালী বৈঠকে প্রবেশ করে)</div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">দাদু কী বলছ?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">এতক্ষণে আসার সময় পেলি! এই দেখ, এটা লতিব。 এর কথায় সেদিন তোকে বলছিলাম。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text"><span class="inline-dir">(লতিববের দিকে ঘুরে)</span> দাদু তো তোমার কথা প্রায়ই বলে。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">তাই。 <span class="inline-dir">(হেসে)</span> কী বলে তোমার দাদু?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">তোমার কথা নাকি দোধারী তলোয়ার! যেতেও কাটে, আসতেও কাটে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">তাহলে তো তোমার দাদুর কত রক্ত ঝরিয়েছি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">রক্তের সাথে যন্ত্রণার বিষপোকাগুলোও যদি একটু ঝরত রে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">আচ্ছা কাকু, শুনেছি তোমরা নাকি সমাজের জন্য অনেক চিন্তা ভাবনা করো, তো নারী স্বধীনতা নিয়ে তোমাদের কী মতামত?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">সব কিছুর কি রেডিমেড জবাব হয়! তবে যদি এখনি তোমার মোবাইলে জিঙ্গেস কর – এ্যালেক্সা বলো তো নারী স্বাধীনতার রেসিপি কী? তাহলে নিশ্চয় এ্যালেক্সা তার মায়াবী কন্ঠে এর জবাব দিয়ে দেবে。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">তুমিও নাহয়, মেল ভারসন এ্যালেক্স হয়েই উত্তরটা দাও।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(হেসে)</span> আসলে কী জানো, নারী স্বাধীনতা বলে কি আলাদা কিছু হয়! এই যে তুমি – অর্থনীতির যে ডোরে বাঁধা, আমিও তো তাই, শিবু কাকাও তাই。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">কারণ এখন আমরা বিশ্বনাগরিক।</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">উঁহু বিশ্বনাগরিক নও, তোমরা হলে নেটনাগরিক – নেটিজেন。 বিশ্বনাগরিক তো ছিলেন রবীন্দ্রনাথ。 এই যে তুমি, বিনা শ্রমে জড়ভোগ্য অনেক কিছু পেয়ে ঐ শাসকের কাছে নত, মেরুদণ্ডহীন。 সমাজ-মাধ্যমে স্বাধীনতার বোল তুলছ ঠিকই কিন্তু আসলে তা যে শাসকেরই শেখানো বোল。<br>অন্যদিকে সারাদিন হাড়ভাঙা খেটে জরিনা বিবি, তোমার দাদুর কাজের মাসি, ঐ যে শিবু কাকা – এরা প্রয়োজনটুকু না পেয়েও চুপচাপ。 কোনো হেলদোল নেই。 নিজের ভাগ্যকেই দোষ দেয়। পরোক্ষে তারাও শাসকের হাতই শক্ত করছে。 তাহলে ফারাকটা কোথায়! কে স্বাধীন?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">তার মানে তুমি নারী স্বাধীনতাকে স্বীকারই করছ না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">আমার স্বীকার করা, না করাতে হাঙর কুমীরের কিছু যায় আসে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">চারিদিকে এত নারী নির্যাতন, পণপ্রথা, ধর্ষণ তাহলে কেন? কেন মেয়েদেরকে ঘরের মধ্যে আটকে রাখা হয়?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">আচ্ছা বর্ণালী, এই যে শিবু কাকা – ইনি তো একজন পুরুষ। তাহলে উনি কি খুব সুখে আছেন! এত ধনসম্পত্তির পরেও তোমার দাদু কি খুব শান্তিতে আছেন! তাহলে তাদের পকেট সহ চেতনার ডোর কার লাটাইয়ে জড়ানো! এই অর্থনীতির সিস্টেমে শিবুকাকা কি অত্যাচারিত নয়! শিবুকাকা কি স্বাধীন!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">হ্যাঁ অবশ্যই তারা অত্যাচারিত。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">তাহলে আলাদা করে শুধু কেন বলা – নারী স্বাধীনতার কথা, নারী নির্যাতনের কথা! মনে রেখ মানবতা পরাধীন, অত্যাচারিত, নির্যাতিত。 কার হাতে? কর্পোরেট পুঁজির হাতে。</div>
+            </div>
+            <div class="stage-dir">(এমন সময় বর্ণালীর ফোন বেজে ওঠে – ‘কিছু চাইনি আমি আজীবন ভালোবাসা ছাড়া …’)</div>
+            <div class="dialogue">
+                <div class="speaker">বর্ণালী :</div>
+                <div class="text">এ… এ… কাকু আমি না আসছি! <span class="inline-dir">(ফোন রিসিভ করে)</span> … কী হল বাবু! বললাম যে দাদু ডাকছে! আবার ভিডিও কল করেছ! … সারাদিন আমাকে দেখেও তোমার স্বাদ মেটে না … এমন করলে হবে বাবু …! বাবু তুমি খেয়েছ! বাবুসোনা …! <span class="inline-dir">(বাড়ির ভেতরে প্রবেশ করে)</span></div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">এখনকার ছেলেমেয়েরা জীবন বলতে যে কী বোঝে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">আপনারাও কী বুঝেছেন?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(হতাশের সুরে)</span> হয় তো তাই! আমরাই বা কী বুঝলাম! কী জানিস লতিব, দুহাতে এত ইনকাম করলাম কিন্তু …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কিন্তু কী কাকা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(চেয়ারে বসে পড়ে) (দীর্ঘশ্বাস ফেলে)</span> আর কী! এত বড় বাড়ি এক সময় গমগম করত! এখন? সবাই চলে গেল -- বড় ছেলে, মেজ ছেলে! পড়ে আছি আমি, তোর কাকিমা আর ঐ তো ছোট ছেলেটা! সেও তো এ্যাবনর্মাল! কে খাবে বল তো এত কিছু!?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কেন আপনারা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">আমাদের আর খাওয়া! খেয়েই তো শরীরের বারোটা বাজালাম! আচ্ছা বল তো আমি কি কাউকে কোনো কিছু দিতে কার্পণ্য করেছি! ক্লাব বল, পুজো বল, ঈদ বল -- যে এসেছে তাকে তো আমি খালি হাতে ফেরাইনি! বরং প্রত্যাশার চাইতে বেশি দিয়েছি。 কিন্তু শেষে কিনা আমার কপালটাই পুড়ল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(আবেগী কন্ঠে)</span> কাকা এটাই তো বড় পরিহাস! শিবু কাকার খাবার দরকার, অর্থ দরকার -- কিন্তু পাচ্ছে না。 আর আপনার …. প্রচুর খাবার, প্রচুর অর্থ! কিন্তু কিছুই খেতে পারছেন না。 ভাতের বদলে ওষুধ খেয়ে পেট ভরাচ্ছেন。 সেই পেট বুঝবে শিবুকাকার পেটের যন্ত্রণা! অন্যের হিসেব তো দূরের কথা, পারবেন নিজের হিসেব মেলাতে!</div>
+            </div>
+            <div class="stage-dir">(বীরেনবাবু এসে চেয়ারে বসে。)</div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text"><span class="inline-dir">(দীর্ঘশ্বাস ফেলে)</span> আর জীবনের হিসেব! শুধুই যন্ত্রণা আর যন্ত্রণা! গেল বছর মেয়েটার বিয়ে দিলাম মোটা টাকা পণ দিয়ে。 বন্ধনে লোন করলাম সাধ্যের বাইরে গিয়ে。 এখন দু বেলা বন্ধনের লোক বাড়িতে পহার দিচ্ছে。 কী করব বলো! জীবনের কোন হিসাবটা মেলাতে পারলাম! আমাদের কোনো হিসেবই তো মিলল না! মনে হয়, সব শেষ করে দিই!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">শিবু কাকা! এত সহজে হাল ছাড়লে হবে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text">কিন্তু কী করব বলো! আমার মতো লোকগুলো যে সংসারের বোঝা! সমাজে আমাদেরকে কোনো দরকার নেই!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">না কাকা, দরকার সবাইকে。 তুমি দেখে নিও, একদিন আমরা সূর্যের দিকে হাতে হাত রেখে হেঁটে যাব。 সেদিনের বিজয় মিছিলে তোমাকেও যে দরকার! আমরা এত সহজে হেরে যেতে পারি না কাকা!</div>
+            </div>
+            <div class="stage-dir">(সবাই ক্ষণিকের জন্য নীরব হয়ে যায়। লতিব চেয়ারে এসে বসে)</div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(লতিব বসার পরে)</span> শিবু তোর মেয়েকে কাল যেন দেখলাম মনে হল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">শিবু :</div>
+                <div class="text"><span class="inline-dir">(ব্যথিত চিত্তে)</span> কয়েক মাস থেকে তো এখানেই আছে! ওদের আরো টাকা চাই! মেয়েটার উপর দিনরাত অত্যাচার করছিল。 বাপ হয়ে তো পারলাম না বসে থাকতে! নিয়ে এলাম! বাড়িতে মেয়ে, দুয়ারে বন্ধন! ছোটোলোকের আবার জীবন! মেয়েটার মুখের দিকে তাকাতে পারছি না! <span class="inline-dir">(শিবু কেঁদে ফেলে)</span> ….<br>…. <span class="inline-dir">(আবেগে কন্ঠ রুদ্ধ হয়ে যায়)</span> মাঝে মাঝে মনে হয়ে …. এবার চালের বাতা আর দড়ির হিসাবটা মিলিয়ে দিই! …. ঝুলে পড়ি …! এমনি তো কেউ দেখে না! দেখুক না একবার সবাই উপরে চোখ তুলে … চাঁদের বদলে ঝুলন্ত শিবু চন্দ্রকে! দেখুক না একবার সবাই! <span class="inline-dir">(শিবু কাঁদতে থাকে)</span></div>
+            </div>
+            <div class="stage-dir">(সবাই নিশ্চুপ হয়ে যায়। নিরবতা নেমে আসে। হঠাৎ করে ঘোর কেটে যায় মাইকের আওয়াজে –<br>আনন্দ সংবাদ আনন্দ সংবাদ! স্বাধীনতার মহোৎসব উপলক্ষ্যে এসো ভাট বকি ক্লাব আয়োজন করেছে একটি সাংস্কৃতিক অনুষ্ঠানের। আজ আবার আমাদের প্রিয় নেতার জন্মদিন। সেই উপলক্ষ্যে বিকেল চারটে থেকে গরীব দুঃস্থদের মধ্যে বস্ত্র ও খাবার বিতরণ করা হবে। তারপরেও শুরু হবে সাংস্কৃতিক অনুষ্ঠান। থাকবে নাচ, গান, কবিতা, ক্যুইজ, অর্কেষ্ট্রা। আর হ্যাঁ সবশেষে থাকছে বিশেষ আকর্ষণ – মিস শেফালির ডান্স। মিস শেফালির ডান্স。<br>ধীরে ধীরে মাইকের ভলিউম কমতে থাকবে। এর মধ্যেই শিবু চলে যায়।)</div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(বিরক্তি ভরে)</span> কী হচ্ছে এসব বল তো! লতিব</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(লতিবের ঘোর কাটে)</span> … উঁঃ! কী হচ্ছে কাকা?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">এই যে শুনলি না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">সেই জবাব তো চাইব আপনাদের কাছে?<br>এত বৈষম্য, এত বেকারত্ব, এত দুর্নীতি, এত ধর্ষণ কেন? অপরাজনীতির পাঁড় মাতালদের এত দাপাদাপি কেন? সংস্কৃতির নামে বেলেল্লেপনা কেন! আপনারা এতদিন কী করলেন! কোন রাজত্ব কায়েম করেছিলেন? চলে যাওয়ার পরও শুধু আগাছা আর আগাছা! এই আগাছার সংক্রমণ হল কোথা থেকে! জবাব আছে আপনাদের কাছে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(দীর্ঘশ্বাস ফেলে )</span> আর জবাব! নিজেই তো নাজেহাল! নিজের জবাব নিজেই তো খুঁজে পাচ্ছি না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">তবে জবাব আমাদের আছে কাকা。 ভেতরে টের পাচ্ছি খুব বেশি দিন আর বাকি নেই。 তৈরি আমরাও হচ্ছি。 সেদিন আগাছা উপড়ে সমস্ত বিভেদ মুছে শিবু কাকাকে নিয়েই আপনার সাথে একাসনে বসে চা খাব。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(শান্ত গলায়)</span> জানিস লতিব তোর কথাগুলো খুব ভয়ঙ্কর。 আমাকে আক্রমণ করতেও তুই ছাড়িস না কিন্তু তবু তোর সাথে কথা বলতে ইচ্ছে করে。 জীবনকে দেখার যেন সুযোগ পাই。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">না কাকা ভয় পাবেন না。 ঐ ভয়টা তাড়াতেই তো আমরা তৈরি হচ্ছি。 সেদিন আপনার হাত ধরেই সবাই আমরা সূর্যের দিকে হেঁটে যাব。 সূর্যের তাপে আগাছা পুড়িয়ে প্রকৃতির আলো, বাতাস আর জলে নতুন ফসল ফলাব。 সেই ফসলের ভাগ আপন অধিকারে আপনিও পাবেন。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text"><span class="inline-dir">(হেসে)</span> তুই কথা বলিস বেশ。 তোর কথা শুনে নতুন করে আবার স্বপ্ন দেখতে ইচ্ছে করে。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">স্বপ্ন তো পুরোনো হয় না কাকা。 আমাদের দেখার চোখেই চালসে পড়ে যায়。 তখন মানুষ নিজেকে শামুক খোলে ঢুকিয়ে。 তার একঘেয়েমি জীবনের অভ্যেসের বাইরে যেতে পারে না。 নতুন কিছুতেই তার ভয়, নতুন কিছুতেই তার সন্দেহ, তার আতঙ্ক。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">আচ্ছা তোরা এবার নাটক করছিস না?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">নাটক তো করছিই কাকা。 রিহার্সালেই যাচ্ছি。 রাজ-সংস্কৃতির চর্চা না হলে কীভাবে এই আগাছা মার্কা অপসংস্কৃতির বিতাড়ন হবে!<br>রাজসংস্কৃতির আগমন,<br>অপসংস্কৃতির বিতাড়ন。<br>নতুন ভোরের হাতছানি যে আমাদের ডাক দিচ্ছে。 ঘুরে আমরা দাঁড়াবই কাকা。 ঘুরে দাঁড়াবার মহড়াই তো চলছে。 কথায় কথায় অনেক দেরি হয়ে গেল。 আসছি কাকা。 ভালো থাকবেন。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">বীরেন :</div>
+                <div class="text">আয়。</div>
+            </div>
+            <div class="stage-dir">(লতিব সাইকেল নিয়ে বাজারের দিকে চলতে শুরু করে। বীরেনবাবু সেই দিকেই একদৃষ্টে তাকিয়ে থাকে। মঞ্চের আলো বন্ধ হবে।)</div>
+
+            <h2 class="subtitle">পঞ্চম দৃশ্য</h2>
+            <div class="stage-dir">স্বাধীনতা দিবসের কয়েকদিন পর। লতিব তখন নিজের বাড়িতে আছে। তার বাড়ির সামনের রাস্তা দিয়ে হরিবোল ধ্বনি দিয়ে কিছু মানুষ মৃতদেহ শ্মশানে নিয়ে যাচ্ছে। তা শুনেই দ্রুতপদে সদর দরজা দিয়ে সে বাইরে আসে。</div>
+
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(শঙ্কিত হয়ে মৃতদেহের এক সহযাত্রীকে জিজ্ঞেস করে)</span> … এই যে দাদা, কে মারা গেল?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সহযাত্রী :</div>
+                <div class="text"><span class="inline-dir">(দাঁড়িয়ে গিয়ে)</span> … ঐ যে গো মণ্ডল পাড়ার শিবু。 শিবু মণ্ডল。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(আকাশ থেকে পড়ে)</span> শিবুদা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সহযাত্রী :</div>
+                <div class="text">হ্যাঁ গো。 ওর মেয়ের বিয়েতে অনেক টাকা ধার করেছিল。 ব্যাঙ্কের লোকের অত্যাচারে টিকতে পারল না! গলায় দড়ি দিয়ে ঝুলে পড়েছে …! ব্যস সব যন্ত্রণা শেষ!<br><span class="inline-dir">(হাঁটতে হাঁটতে)</span> ছোটোলোকের জীবন হাভাতেই শেষ!<br>ছোটোলোকের মরণ দড়িতেই বেশ!</div>
+            </div>
+            <div class="stage-dir">(লতিব থ হয়ে যায়। যন্ত্রণায় কুঁকড়ে যায়। শেষ কথাটি তার কানে অনুরণিত হতে থাকে। বাড়ির ভেতরে ঢুকে পড়ে。<br>ঘরে গিয়ে টেবিলের সামনে চেয়ারে বসে। কিছুক্ষণ পর তার নাট্যদলের ছেলে সুইট ঘরে ঢোকে।)</div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">লতিব? … লতিব? … কোথায় তুই! … <span class="inline-dir">(ঘরে ঢুকে)</span> কী হল তোর! এভাবে একা চুপচাপ বসে আছিস!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(উত্তেজিত হয়ে চেয়ার থেকে উঠে পড়ে)</span> আচ্ছা বল তো এটাই উন্নয়ন, এটাই বিকাশ? কার বিকাশ! কার উন্নয়ন! <span class="inline-dir">(টেবিল চাপড়ে দেয়)</span> আমার! তোর! শিবুকাকার! রফিক মিঞার! জরিনা বিবির!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text"><span class="inline-dir">(মজা করে)</span> আহা! বিকাশ তো কেন্দ্রের! আর উন্নয়ন তো রাজ্যের。 কিন্তু মাঝে থেকে তুই কেন এত উত্তেজিত হচ্ছিস!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text"><span class="inline-dir">(প্রচণ্ড আবেগে)</span> উত্তেজিত! কোথায় উত্তেজিত! আমরা তো সব চুপচাপ。 চুপচাপই বা বলছি কেন! আমরা তো সবাই শীতঘুমে ঘুমিয়ে。 আমরা তো সব অমেরুদণ্ডী。 শাসকের কাছে মেরুদণ্ড বিক্রি করে দিয়েছি!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">মেরুদণ্ড তো বেশির ভাগেরই নেই。 কিন্তু তাতে তুই কেন মাথা গরম করছিস! ব্যাপারটা কী, একটু খুলে বল তো!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">সবই তো খোলা! নতুন করে কি খোলার কিছু আছে! আমরা আসলে দেখতে চাই না! কারণ আমরা রঙিন চশমা পরে আছি! শাসক যেমন দেখায়, তেমন আমরা দেখি! স্বাধীনতার ৭৭ বছর পেরিয়ে গেল, গালভরা বিশ্বের বৃহত্তম গণতন্ত্র কী দিল আমাদের? বল কী দিল!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">কিছু উন্মাদ আর তাদের জিম্মিদার! কিছু চোর আর তাদের চৌকিদার!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কিন্তু সেই চোর ধরা শেষে তো আমরাই পড়ি! আমাদের ঘরের মেয়েরাই তো রেফ হয়! আমাদের ছেলেমেয়েরাই ন্যালাখ্যাপার মতো ঘুরে বেড়ায় একটা চাকরির জন্য! আমাদের চাষিরাই আত্মহত্যা করে! আমাদের বাচ্চারাই শৈশবহীন নিরক্ষতায় ডুবে পরিযায়ী শ্রমিক হয়! কিন্তু আদানি আম্বানিরা!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">ওরা! ওদের আবার কী! ওরা লকডাউনে লুকোচুরি খেলে --- আমাদের নিয়ে。 ওরা নির্বাচনী বন্ডে ভোট ভোট খেলে --- আমাদের নিয়ে。 ওরা নেতা মন্ত্রীদেরকে রেফারি বানিয়ে মন্দির মসজিদ খেলে! তাও আমাদেরই নিয়ে。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">কারণ আমজনতা নাচতে জানে ভালো, হারতে জানে ভালো。 অলওয়েজ হেরোপার্টি。 কিন্তু ওরা --- লক্ষ কোটি টাকার ঋণ খেলাপি হয়েও কোটিপতি! মন্ত্রী সান্ত্রীদের সাথে ফুর্তি করে বেড়াই! পাড়ার নেতাদেরও সাতমহলা বাড়ি。 আর আমরা? আমরা আত্মহত্যা করতে গেলেও একটা শক্তপোক্ত খড়ের চালের বাতা খুঁজে পাই না!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">কিন্তু লতিব তুই ইমোশনাল হয়ে যাচ্ছিস কেন! হঠাৎ করে কী হল বল …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">না না, হঠাৎ করে নয়。 গভীর চক্রান্ত。 যে চক্রান্তের শিকার বারবার আমরাই হই。 কারণ আমরা ইউনাইটেড নয়。 আমরা ধর্ম বর্ণ জাতি, ভাষা, আঞ্চলিকতা … হাজার হাজার সেন্টিমেন্টে বিভক্ত。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">হ্যাঁ তা বুঝলাম কিন্তু এখন এই সময়ে কী ঘটল?</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">শিবু কাকা আত্মহত্যা করেছে。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">শিবু কাকা আত্মহত্যা করেছে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">না না, আমি ভুল বললাম! এটা আত্মহত্যা নয়, এটা খুন! পরিকল্পিত খুন! তাকে খুন করা হয়েছে! এই সিস্টেম, এই রাষ্ট্রযন্ত্র তাকে খুন করেছে。 শাসকের লাগাম ছাড়া শোষণ তাকে খুন করেছে。 প্রতিনিয়ত শিবু কাকাদের খুন করে চলেছে! শিশু থেকে বৃদ্ধ, নর থেকে নারী, শাসকের শোষণ কলে আমরা সবাই পিষ্ট。 চোখের সামনে আমরা শোষিত হচ্ছি, খুন হচ্ছে, তবু আমরা …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">… তবু আমরা কেমন চুপচাপ বসে দেখছি。 নিরব দর্শক হয়ে。 গোটা দেশ বিক্রি হয়ে গেল! আমাদের হাতেও সেই রক্তের দাগ লেগে আছে。 শিবুকাকার রক্ত! খড়ের চালের বাতার মতোই জনতার মেরুদণ্ডেও ঘুন ধরে গেছে。 মাথা তুলে দাঁড়াবার মতো জোর নেই! <span class="inline-dir">(লতিবের হাত শক্ত করে ধরে)</span> আচ্ছা লতিব … বল তো … আর কত খুন হলে কাটবে মেরুদণ্ডের এই ঘুন。 আর খুন হলে …</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">ঠিক বলেছিস সুইট, সেই রক্তের দাগ আমাদের হাতেও。 আমরা সব দেখছি, সব শুনছি কিন্তু উপকথার ঐ তৃতীয় বানরের মতো শুধু মুখ চেপে বসে আছি。 শাসকের ভয়ে, শাসকের আতঙ্কে。</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">সুইট :</div>
+                <div class="text">হ্যাঁ … শাসকের তো একটাই অস্ত্র – আতঙ্ক আর আতঙ্ক。 তারই সংক্রামিত সন্ত্রাসে আতঙ্কে আমাদেরকে দাবিয়ে রাখে! আমাদেরকে দমিয়ে রাখে!</div>
+            </div>
+            <div class="dialogue">
+                <div class="speaker">লতিব :</div>
+                <div class="text">… কিন্তু আর কতদিন! আর কতদিন! শিবুকাকার পর --- হয়তো আমার পালা, নয়তো তোর, নয়তো আপনাদের! আর কত খুনের পর আমরা মেরুদণ্ড শক্ত করব! আর কত খুনের পর আতঙ্ককে বুড়ো আঙুল দেখিয়ে উঠে দাঁড়াব!<br>সুইট আর নয়! অনেক হয়েছে! এবার ঘুরে দাঁড়াবার পালা。 মাথা উঁচু করে শাসকের চোখে চোখ রাখার পালা。 আতঙ্ককে শনাক্ত করুন, ভয়কে জয় করুন。 দেখবেন শাসক ভয় পাবে。 সুইট এবার মেরুদণ্ডটা শক্ত কর, সোজা হয়ে দাঁড়া。 শাসকের চোখে চোখ রেখে চিৎকার কর বল –<br><span class="inline-dir">(দুজনে একসাথে)</span> এসেছি আমরা হিসেব নিতে!</div>
+            </div>
+            <div class="stage-dir">(দুজনে স্থির হয়ে যাবে। ব্যাকগ্রাউন্ডে গান বাজবে।)</div>
+            
+            <div class="poem">
+                <p>মেরুদণ্ড সোজা রেখে<br>হাতটা রেখে আরেক হাতে<br>বলো সবাই উচ্চশিরে<br>এসেছি আমরা হিসেব নিতে!</p>
+                <p>কর্মক্ষেত্র শ্মশান-ভূমি<br>শিক্ষাঙ্গন ঘুঘুর বাসা<br>ফাঁদ পেতেছ রক্ষ তুমি<br>কীসের জন্য শকুন পোষা!</p>
+                <p>সুঠাম দু হাত পেটের টানে<br>পরিযায়ী হয় তোমার বোলে<br>শিক্ষা-আগুন বুকে চেপে<br>যৌবন ক্ষয় শোষণ কলে!</p>
+                <p>শোষণ-মুক্তি কণ্ঠ-নিনাদ<br>ভেঙে ফেলুক শোষণকারা<br>সৃষ্টি-প্রলয় মহাবিধান<br>নেচে উঠুক সর্ব-হারা!</p>
+                <p>উড়ুক তবে ধ্রুব-নিশান<br>মানব ‘আমি’-র জয়গানে<br>কাজের ছন্দে চেতনা-শান<br>শান্তি নামুক মাটির টানে।</p>
+                <p>চেতনার সঞ্জীবনে ভেজা মাটির কর্ষণে<br>ফসল ফলাও প্রিয়, তোমার তনু মনে।<br>সত্তার গহীনবনে ভালো-বাসার সন্ধানে<br>ফসল ফলাও প্রিয়, অনাবাদী অঙ্গনে।</p>
+                <p>ফসলের গানে হৃদ-কর্ষণ<br>রেখে হাত সঙ্গীর হাতে<br>হাতের টানে সেতু বন্ধন<br>মানুষ হাঁটুক এক সাথে</p>
+                <p>দধিচীর ঋজুতায়<br>মেরুদণ্ডের বাম পাশে<br>রেখেছি হৃদয় তাই<br>মানবতার চার পাশে।</p>
+                <p>মেরুদণ্ড সোজা রেখে<br>হাতটা রেখে আরেক হাতে<br>বলো সবাই উচ্চশিরে<br>এসেছি আমরা হিসেব নিতে।</p>
+            </div>
+
+            <div class="stage-dir">(মঞ্চের আলো নিভে যাবে।)<br>সমাপ্ত</div>
+        </div>
+
+        <div class="interaction-bar">
+            <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+                <i class="fa-regular fa-thumbs-up" id="likeIcon"></i> <span>লাইক</span>
+            </button>
+            
+            <button class="action-btn" id="dislikeBtn" onclick="toggleDislike()">
+                <i class="fa-regular fa-thumbs-down" id="dislikeIcon"></i> <span>ডিসলাইক</span>
+            </button>
+            
+            <div class="share-wrapper">
+                <button class="action-btn" onclick="toggleShareMenu()">
+                    <i class="fa-solid fa-share" style="color: var(--btn-text-color);"></i> <span>শেয়ার</span>
+                </button>
+                <div class="share-dropdown" id="shareDropdown">
+                    <a href="#" class="social-btn fb" onclick="shareSocial('fb')" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn tw" onclick="shareSocial('tw')" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn wa" onclick="shareSocial('wa')" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-btn cp" onclick="copyLink()" title="Copy Link"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* SECURITY: Anti-Copy & Anti-Inspect Logic */
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey || e.metaKey) {
+                const key = e.key.toLowerCase();
+                if (['c', 'x', 'v', 'a', 'u', 's', 'p'].includes(key)) e.preventDefault();
+                if (e.shiftKey && ['i', 'j', 'c'].includes(key)) e.preventDefault();
+            }
+        });
+
+        /* Reading Progress */
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("myBar").style.width = (winScroll / height) * 100 + "%";
+        };
+
+        /* Theme Switcher */
+        function toggleThemeMenu() {
+            document.getElementById('themeMenu').classList.toggle('show');
+        }
+
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            localStorage.setItem('reader_theme', themeName);
+            setTimeout(() => toggleThemeMenu(), 200);
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('reader_theme') || 'default';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(savedTheme)) btn.classList.add('active');
+            });
+        };
+
+        /* FB Style Like/Dislike */
+        let isLiked = false; let isDisliked = false;
+        const likeBtn = document.getElementById('likeBtn'); const likeIcon = document.getElementById('likeIcon');
+        const dislikeBtn = document.getElementById('dislikeBtn'); const dislikeIcon = document.getElementById('dislikeIcon');
+
+        function toggleLike() {
+            if (!isLiked) {
+                likeBtn.classList.add('liked'); likeIcon.classList.replace('fa-regular', 'fa-solid'); isLiked = true;
+                if(isDisliked) { dislikeBtn.classList.remove('disliked'); dislikeIcon.classList.replace('fa-solid', 'fa-regular'); isDisliked = false; }
+            } else {
+                likeBtn.classList.remove('liked'); likeIcon.classList.replace('fa-solid', 'fa-regular'); isLiked = false;
+            }
+        }
+
+        function toggleDislike() {
+            if (!isDisliked) {
+                dislikeBtn.classList.add('disliked'); dislikeIcon.classList.replace('fa-regular', 'fa-solid'); isDisliked = true;
+                if(isLiked) { likeBtn.classList.remove('liked'); likeIcon.classList.replace('fa-solid', 'fa-regular'); isLiked = false; }
+            } else {
+                dislikeBtn.classList.remove('disliked'); dislikeIcon.classList.replace('fa-solid', 'fa-regular'); isDisliked = false;
+            }
+        }
+
+        /* Share Menu */
+        function toggleShareMenu() {
+            document.getElementById('shareDropdown').classList.toggle('show');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.share-wrapper')) {
+                document.getElementById('shareDropdown').classList.remove('show');
+            }
+            if (!event.target.closest('.theme-fab-container')) {
+                document.getElementById('themeMenu').classList.remove('show');
+            }
+        }
+
+        function shareSocial(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(document.getElementById('article-title').innerText);
+            let shareUrl = platform === 'fb' ? `https://www.facebook.com/sharer/sharer.php?u=${url}` :
+                           platform === 'tw' ? `https://twitter.com/intent/tweet?url=${url}&text=${title}` :
+                           `https://api.whatsapp.com/send?text=${title} - ${url}`;
+            window.open(shareUrl, 'Share', 'width=600,height=400');
+            toggleShareMenu();
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("লিংক কপি করা হয়েছে!");
+                toggleShareMenu();
+            });
+        }
+    </script>
+</body>
+</html>
